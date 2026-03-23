@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать рецепт • FlavorFusion</title>
+    <!-- Встроенные стили (только используемые на странице) -->
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #FF6B6B;
+            --primary-dark: #FF5252;
+            --primary-light: #FF9A9A;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --gray-color: #636E72;
+            --light-gray: #DFE6E9;
+            --success-color: #00B894;
+            --warning-color: #FDCB6E;
+            --danger-color: #D63031;
+            --gradient-primary: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4, #44A08D);
+            --gradient-dark: linear-gradient(135deg, #2D3436, #1A1E1F);
+            --gradient-light: linear-gradient(135deg, #F9F9F9, #FFFFFF);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-circle: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-secondary);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 1.125rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+        }
+
+        .header__content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+        }
+
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav__menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav__link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .nav__link:hover {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .nav__link.active {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 4px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer__brand .logo {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer__links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .footer__column h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer__column a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .footer__column a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer__bottom {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer__bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu__content {
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .mobile-menu__link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .mobile-menu__link:hover,
+        .mobile-menu__link.active {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* ===== FORM STYLES ===== */
+        .form-section {
+            padding: 120px 0 60px;
+            background: var(--light-color);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--gray-color);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-label span {
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            color: var(--dark-color);
+            transition: all var(--transition-normal);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--gray-color);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .ingredients-container {
+            margin-top: 15px;
+        }
+
+        .ingredient-item {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .ingredient-item .form-control {
+            flex: 1;
+        }
+
+        .remove-ingredient {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--light-gray);
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-ingredient:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .add-ingredient-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .add-ingredient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .image-preview {
+            margin-top: 15px;
+        }
+
+        .image-preview img {
+            max-width: 280px;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-card {
+            background: var(--light-color);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3rem;
+        }
+
+        .section-card h3 i {
+            color: var(--primary-color);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Additional rule from the end of style.css */
+        p {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== MEDIA QUERIES (общие) ===== */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+            .footer__content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            .header__content {
+                padding: 8px 0;
+            }
+            .nav__menu {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex !important;
+            }
+            .footer__links {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .footer__bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+            .footer__links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 12px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+        }
+    </style>
+    <!-- Остальные мета-теги и шрифты остаются без изменений -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils logo-icon"></i>
+                    <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                </a>
+
+                <nav class="nav">
+                    <div class="nav__menu">
+                        <a href="index.html" class="nav__link">
+                            <i class="fas fa-home"></i>
+                            <span>Главная</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2>Редактировать рецепт</h2>
+                        <p>Внесите изменения в ваш рецепт</p>
+                    </div>
+
+                    <form id="recipeForm">
+                        <!-- Форма такая же как в add-recipe.html -->
+                        <div class="form-group">
+                            <label for="title" class="form-label">
+                                <span>*</span> Название рецепта
+                            </label>
+                            <input type="text" id="title" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description" class="form-label">
+                                <span>*</span> Краткое описание
+                            </label>
+                            <textarea id="description" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fullDescription" class="form-label">
+                                Подробное описание
+                            </label>
+                            <textarea id="fullDescription" class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span>*</span> Ингредиенты
+                            </label>
+                            <div id="ingredientsContainer"></div>
+                            <button type="button" id="addIngredient" class="add-ingredient-btn">
+                                <i class="fas fa-plus"></i> Добавить ингредиент
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instructions" class="form-label">
+                                <span>*</span> Инструкция приготовления
+                            </label>
+                            <textarea id="instructions" class="form-control" rows="6" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="time" class="form-label">
+                                    <span>*</span> Время приготовления
+                                </label>
+                                <input type="text" id="time" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="difficulty" class="form-label">
+                                    <span>*</span> Сложность
+                                </label>
+                                <select id="difficulty" class="form-control" required>
+                                    <option value="">Выберите сложность</option>
+                                    <option value="Легкая">Легкая</option>
+                                    <option value="Средняя">Средняя</option>
+                                    <option value="Сложная">Сложная</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category" class="form-label">
+                                    <span>*</span> Категория
+                                </label>
+                                <select id="category" class="form-control" required>
+                                    <option value="">Выберите категорию</option>
+                                    <option value="Завтрак">Завтрак</option>
+                                    <option value="Обед">Обед</option>
+                                    <option value="Ужин">Ужин</option>
+                                    <option value="Десерт">Десерт</option>
+                                    <option value="Выпечка">Выпечка</option>
+                                    <option value="Здоровое питание">Здоровое питание</option>
+                                    <option value="Основные блюда">Основные блюда</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="servings" class="form-label">
+                                    Количество порций
+                                </label>
+                                <input type="number" id="servings" class="form-control" min="1" max="20">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="imageUrl" class="form-label">
+                                Ссылка на изображение
+                            </label>
+                            <input type="url" id="imageUrl" class="form-control">
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tags" class="form-label">Теги</label>
+                                <input type="text" id="tags" class="form-control">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes" class="form-label">Полезные советы</label>
+                                <textarea id="notes" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="section-card">
+                            <h3><i class="fas fa-chart-bar"></i> Пищевая ценность (на порцию)</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="calories" class="form-label">Калории</label>
+                                    <input type="text" id="calories" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="protein" class="form-label">Белки</label>
+                                    <input type="text" id="protein" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="carbs" class="form-label">Углеводы</label>
+                                    <input type="text" id="carbs" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fat" class="form-label">Жиры</label>
+                                    <input type="text" id="fat" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Сохранить изменения
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                                <i class="fas fa-times"></i> Отмена
+                            </button>
+                            <button type="button" class="btn btn-danger" id="deleteRecipe">
+                                <i class="fas fa-trash"></i> Удалить рецепт
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-utensils logo-icon"></i>
+                        <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 FlavorFusion. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu__content">
+        <a href="index.html" class="mobile-menu__link ">
+            <i class="fas fa-home"></i>
+            Главная
+        </a>
+        <a href="favorites.html" class="nav__link">
+            <i class="fas fa-heart"></i>
+            <span>Избранное</span>
+        </a>
+        <a href="profile.html" class="mobile-menu__link">
+            <i class="fas fa-user"></i>
+            Профиль
+        </a>
+        <a href="add-recipe.html" class="mobile-menu__link">
+            <i class="fas fa-plus-circle"></i>
+            Добавить рецепт
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

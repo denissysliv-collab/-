@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Aura</title>
+    
+    <!-- Подключаем шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === ШАГ 1: Базовые настройки === */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* === ШАГ 2: Декоративные элементы === */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 55%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 55%),
+                radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 55%);
+        }
+        
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.15;
+            animation: float 20s infinite linear;
+        }
+        
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            bottom: 15%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #10b981, #84cc16);
+            top: 40%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 20px) rotate(270deg);
+            }
+        }
+        
+        /* === ШАГ 3: Основная карточка === */
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 1px 3px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            position: relative;
+            transform: translateY(0);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+        
+        .auth-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.12),
+                0 1px 3px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Верхний декоративный элемент */
+        .auth-header-decoration {
+            height: 6px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #3b82f6);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-header-decoration::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+        
+        /* === ШАГ 4: Заголовок === */
+        .auth-header {
+            padding: 40px 40px 20px;
+            text-align: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            transform: rotate(-5deg);
+            transition: var(--transition);
+        }
+        
+        .auth-container:hover .brand-icon {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .brand-name {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        
+        .auth-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 300px;
+            margin: 0 auto;
+            position: relative;
+            padding-top: 15px;
+        }
+        
+        .auth-subtitle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 3px;
+        }
+        
+        /* === ШАГ 5: Форма === */
+        .auth-content {
+            padding: 0 40px 40px;
+        }
+        
+        .auth-form {
+            margin-top: 10px;
+        }
+        
+        /* === ШАГ 6: Группы полей === */
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        
+        .form-label i {
+            color: var(--primary);
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        /* === ШАГ 7: Поля ввода === */
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text);
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 
+                0 0 0 4px rgba(99, 102, 241, 0.1),
+                inset 0 1px 2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+        
+        .form-input:hover {
+            border-color: #cbd5e1;
+        }
+        
+        .form-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        
+        /* Индикатор фокуса */
+        .form-group:focus-within .form-label {
+            color: var(--primary);
+            transform: translateX(2px);
+        }
+        
+        .form-group:focus-within .form-label i {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        /* === ШАГ 8: Переключатель видимости пароля === */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 42px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border-radius: 6px;
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        /* === ШАГ 9: Дополнительные опции === */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .checkbox-wrapper input:checked + .custom-checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .checkbox-wrapper input:checked + .custom-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .checkbox-wrapper input {
+            display: none;
+        }
+        
+        .checkbox-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 2px;
+        }
+        
+        .forgot-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .forgot-link:hover::after {
+            width: 100%;
+        }
+        
+        /* === ШАГ 10: Кнопка входа === */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 25px rgba(99, 102, 241, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* === ШАГ 11: Разделитель === */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 32px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .divider span {
+            padding: 0 16px;
+        }
+        
+        /* === ШАГ 12: Социальные кнопки === */
+        .social-auth {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .social-btn {
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text);
+            font-size: 18px;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .social-btn.google:hover {
+            color: #DB4437;
+            border-color: #DB4437;
+        }
+        
+        .social-btn.github:hover {
+            color: #333;
+            border-color: #333;
+        }
+        
+        .social-btn.apple:hover {
+            color: #000;
+            border-color: #000;
+        }
+        
+        /* === ШАГ 13: Ссылка на регистрацию === */
+        .auth-footer {
+            text-align: center;
+            padding: 25px 40px;
+            background: rgba(248, 250, 252, 0.8);
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        
+        .register-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 5px;
+        }
+        
+        .register-link i {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .register-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .register-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* === ШАГ 14: Адаптивность === */
+        @media (max-width: 480px) {
+            .auth-container {
+                max-width: 100%;
+                margin: 0 10px;
+            }
+            
+            .auth-header,
+            .auth-content {
+                padding: 30px 24px;
+            }
+            
+            .auth-footer {
+                padding: 20px 24px;
+            }
+            
+            .social-auth {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        /* === ШАГ 15: Анимация появления === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .auth-container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .form-group {
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+    </style>
+</head>
+<body>
+    <!-- Декоративный фон -->
+    <div class="bg-pattern"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <!-- Основной контейнер -->
+    <div class="auth-container">
+        <!-- Верхний декоративный элемент -->
+        <div class="auth-header-decoration"></div>
+        
+        <!-- Заголовок -->
+        <div class="auth-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="brand-name">Aura</div>
+            </div>
+            <p class="auth-subtitle">
+                Войдите в свой аккаунт, чтобы продолжить путешествие
+            </p>
+        </div>
+        
+        <!-- Форма -->
+        <div class="auth-content">
+            <form class="auth-form" id="loginForm">
+                <!-- Поле email -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email адрес
+                    </label>
+                    <input type="email" class="form-input" 
+                           placeholder="hello@example.com"
+                           required>
+                </div>
+                
+                <!-- Поле пароля -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Пароль
+                    </label>
+                    <input type="password" class="form-input" 
+                           id="password"
+                           placeholder="Введите ваш пароль"
+                           required>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <!-- Дополнительные опции -->
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remember">
+                        <span class="custom-checkbox"></span>
+                        <span class="checkbox-label">Запомнить меня</span>
+                    </label>
+                    <a href="#" class="forgot-link">Забыли пароль?</a>
+                </div>
+                
+                <!-- Кнопка входа -->
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти в аккаунт
+                </button>
+                
+                <!-- Разделитель -->
+                <div class="divider">
+                    <span>Или войдите через</span>
+                </div>
+                
+                <!-- Социальные кнопки -->
+                <div class="social-auth">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button type="button" class="social-btn github">
+                        <i class="fab fa-github"></i>
+                    </button>
+                    <button type="button" class="social-btn apple">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Футер с ссылкой на регистрацию -->
+        <div class="auth-footer">
+            Еще нет аккаунта?
+            <a href="register.html" class="register-link">
+                Создать аккаунт
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Переключение видимости пароля
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                this.setAttribute('aria-label', 'Скрыть пароль');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                this.setAttribute('aria-label', 'Показать пароль');
+            }
+        });
+        
+        // Валидация формы
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Анимация загрузки
+            submitBtn.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                Вход...
+            `;
+            submitBtn.disabled = true;
+            
+            // Имитация запроса
+            setTimeout(() => {
+                // Успешный вход
+                submitBtn.innerHTML = `
+                    <i class="fas fa-check"></i>
+                    Успешный вход!
+                `;
+                submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                
+                // Сброс через 2 секунды
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                    
+                    // В реальном проекте здесь был бы редирект
+                    // window.location.href = '/dashboard';
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Эффект при фокусе
+        const inputs = document.querySelectorAll('.form-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+        
+        // Плавное появление
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

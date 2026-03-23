@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали рецепта</title>
+    <!-- Встроенные стили (только используемые на странице, из style.css + свой .loading) -->
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #FF6B6B;
+            --primary-dark: #FF5252;
+            --primary-light: #FF9A9A;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --gray-color: #636E72;
+            --light-gray: #DFE6E9;
+            --success-color: #00B894;
+            --warning-color: #FDCB6E;
+            --danger-color: #D63031;
+            --gradient-primary: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4, #44A08D);
+            --gradient-dark: linear-gradient(135deg, #2D3436, #1A1E1F);
+            --gradient-light: linear-gradient(135deg, #F9F9F9, #FFFFFF);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-circle: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-secondary);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--gray-color);
+            font-size: 1.1rem;
+        }
+
+        .loading i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        /* ===== MEDIA QUERIES ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            .nav a span {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Кулинарная книга</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                <a href="add-recipe.html"><i class="fas fa-plus"></i> Добавить рецепт</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="recipe-detail-container">
+            <!-- Детали рецепта будут загружены сюда -->
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка рецепта...
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Кулинарная книга. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+    * {
+        margin: 0px;
+        padding: 0px;
+        text-decoration: none;
+        list-style: none;
+        color: black;
+    }
+
+    body {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        background-color: rgb(209, 227, 235);
+    }
+
+    section {
+        display: flex;
+        align-items: center;
+    }
+
+    .container {
+        gap: 20px;
+        padding: 29px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .forg {
+        margin-bottom: 50px;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #fff;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+        font-size: clamp(15px, 2vw, 30px);
+    }
+
+    .card img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .card__price {
+        font-size: 1.5em;
+        white-space: nowrap;
+    }
+
+    .card__button {
+        font-size: 1.5em;
+    }
+
+    .grid {
+        display: grid;
+        gap: 20px;
+        /* отступы между карточками */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    @media (min-width: 768px) {
+        .card {
+            display: flex;
+            flex-direction: row-reverse;
+            /* Магия тут: элементы меняются местами */
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            flex-direction: row-reverse;
+            align-items: center;
+
+        }
+
+        .card img {
+            width: 45%;
+        }
+
+        .card__title,
+        .card__description,
+        .card__price,
+        .card__button {
+            width: 50%;
+            /* или можно задать общий контейнер */
+        }
+    }

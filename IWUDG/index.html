@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorFusion • Кулинарное сообщество</title>
+    <link rel="stylesheet" href="index-styles.css">
+    link rel="stylesheet" href="style.css">
+    link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/logo.svg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils logo-icon"></i>
+                    <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                </a>
+
+                <nav class="nav">
+                    <div class="nav__menu">
+                        <a href="index.html" class="nav__link active">
+                            <i class="fas fa-home"></i>
+                            <span>Главная</span>
+                        </a>
+                        <a href="favorites.html" class="nav__link">
+                            <i class="fas fa-heart"></i>
+                            <span>Избранное</span>
+                        </a>
+                        <a href="#categories" class="nav__link">
+                            <i class="fas fa-tags"></i>
+                            <span>Категории</span>
+                        </a>
+                        <a href="add-recipe.html" class="nav__link cta-button">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Добавить рецепт</span>
+                        </a>
+                    </div>
+
+                    <div class="user-menu">
+                        <button class="btn-notification" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="user-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+                                alt="User">
+                        </div>
+                    </div>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__text">
+                    <h1 class="hero__title">
+                        <span class="hero__title-line">Откройте мир</span>
+                        <span class="hero__title-line highlight">вкусовых ощущений</span>
+                    </h1>
+                    <p class="hero__subtitle">
+                        Более 5000 проверенных рецептов от шеф-поваров и домашних кулинаров
+                    </p>
+                    <div class="hero__search">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" placeholder="Ищите рецепты, ингредиенты, категории..." id="mainSearch">
+                            <button class="search-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="quick-tags">
+                            <span class="tag">🍕 Паста</span>
+                            <span class="tag">🥗 Салаты</span>
+                            <span class="tag">🍰 Десерты</span>
+                            <span class="tag">🥩 Мясо</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <div class="floating-card card-1">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUSExIWFhUXFRgVGBgYGBgXFxgYGBUYGBcXGBgYHSggGBslGxcVITIhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGxAQGzUmICYtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAJ8BPgMBEQACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAEAgMFBgcBAAj/xABAEAACAQIEAwUFBgQGAQUBAAABAhEAAwQSITEFQVEGEyJhcTKBkaGxBxRCUtHwIzNywVNigpKi4fEVFmOywkP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwABBAUGB//EADYRAAIBAgQDBgYCAgICAwAAAAABAgMRBBIhMSJBURNhcYGR8AUyobHB0RThI/FCUhWSM2KC/9oADAMBAAIRAxEAPwDYQaXcbYRcTSoy0B3sEp5ULig1Joi8XwMHWlumMjWIDiHZxzsAR5iluLQ1TiyscS7LTukVLtF2TKxxDswy7TRKYLgRC8NxGfu7edm/Ksk/9USSfIW+HmXjgP2c4y6A2Jvd2v5Rq3v5CjVJAOq+peeEdg8FYgi0Hb8z+I/PamKKQpzbLGmGVRCqB6CiBOMlQgy6VCAl+xUIQnEcJIqFlS4pgPKoQq+NwR6VCERfwxFUQCuW6hBhxUIIqEPA1CC1uEc6ppMtNh2C4s1s7A0qVGMhsa0kaJ2T7a4WQt0ZD15UnsHEb2ykarwzF2bi5rbqw8jRxsLd7krYugCmJi2hWJvhkI6iKXXtKnKPcXCLUkysYZu7fKa8BTvCpaR1HqixIBFd6Nspie4Th7w2rp4TERSyiakHuO3r4A1rTWxEKauwIQbIq9ekzXncRXVSWaxthCysNh6zZgsoTZfWa0U5yzJ9BU1oOX8Ol0ZWEjet1qdeNpC1JwZzD4TJ7IgCkyoyg06eli5VFJWYxinLQTyO1FQlKqs8w4xUdEM2sTlfMTudB5Vrp1ZRqJ8ipQTjYsINdswjTWRV2CuNdwaGwWZCTaPSqsy7oTlqyHjYB5VLFXBcdYtIhe4VVRuTtUyotTZU8RgGxh8CmzY/MRFxx5A+wPnQ9mgu1aJnhXBrGHXLatgdTux8ydzTErC22yRCVZR4LUIcYioUMXLoqEBL2MUbkVCyNxPGbQ3YVC7ELje0lkc5qF2IXjXFAozMpAPy9elZ6WKpVZOMHqjVWwVajBTnHR/Tx6Fbv8VR5gE+gmPhT20tzIRl0uwzJauMvUIxHxAipmXUgZwPsji8XPd2goiZuHID6SJPwpLxNNSy31G9jPLntoWNfs3w2UA4i5dufiNrIttT0llJb3VysR8ap0naOvvqA1FblU7S9hr+FBcfxLcnUCGA5Ej6xWnDfFKVZ5dvHmMVLMrwd30trb8lf4Tw18RdFq3EnWToABuTWzEV4UIOc9iUKEq08kArjPZ3EYYFrijIDGdSCvl5ilYfHUa7ywevR7ja+Cq0VmktOpETWsyCleoQkuF8Zv2DNm6yeQPh+G1C4phKTWxoHZ/7VriwuKTMPzrv7xS3Ta2GKae5pvBeO2MSuazdDeU6ilNdQgrHYTOJAhhXm/iOEu88TTSqcmFcPv5lA5jQigw9VuFgasdbj7imNsBDNwmlTk3uMikB3mNZajaHIbtsZpEJPME1oH2GrXBtMRNBltorbTqWM8lcV38UXb2K7O5Gu8knrTKT4bj7W0GcFaLXATqoNa8NTcpJ8kLqSsrFjziuzcx2HpFGCeEVCHqhDhUVLEuyK4/xq1hUBeSzHLbtrq7t0Uf32FVYtXZAYfBXL7i9ijJ3S0P5dvp/U3mfdFQK5NKKhR0xVlDdy+BUIRmM40ibtULsV3iPbW2uxmoWVXiHbtz7JioQrWM7VXWnxGoQiL/G3PM1RCa7E4RsRdNx/wCWmupiT5dYrnfEcSqccier38P7On8PpRSeJqfLHbvf9fexeUdSAIBjmwBJ+VeZlOSE4z4nVrtpaRfL9knh8LcZcwbTyoo0ZVFdHMciRwt02hIvFTz1BB9x0rRTUqSzKdvsWpSQPeLXHNxbyuxA0BAEcoEaD/uhrZpO7ldvyZ0sP8RyQ7Ocbru3DeAW4LBkZSp2bz1ka6jXf5VzcvZ1U5q/v31M2Vcncd4nhs6+EKwJ8UkyBzgRrVQnFzbT3d/2HGUqUlOG6KvwfsrYtm5cUKrtrm3ZVnodprrqrPEQyzlwof8A+SUJZ6VNJvd9f0OjhwCBPbUTqygkySZIECPhQPilmjp4Bx+LztacUyncf7FWbmtk924BkKvgO0So256ituG+IVaek+JfUd2eFxetPgl05P33GdY3DPauNbcQymCPoR5Gu9TqKcVKOzOXUpypycJLVDSvRgDivUIF8P4hcssHtuyMOamPj1oZRUlZlptbGodjvtVy/wALGa66XBt/qHL1rn4jCytwajo1FzNRwWJt3gLllw09DvXDnRtK8dGaM2muwWHoLvmVlOMKFotMaa0KW4phqRwWBQ9kiZ2OIkUahYFu48tNSFsTiIiOdW1FuyLhe9wa5AFdBRUY2LvcK4RZ8EnmZro4SH+PxEVXqHFa1igsimiRo2BykelVlQeZilVhzn1qalXTIXtV2nt4GyblwEsfDbQal25AfrUuTKVPs/hLl1zjMUc19x4R+G0h2RBy8zzqBFntvUKPXcSqjU1CEJxLtHbQHUVZZTOMdud8rVRCl8S7TO+7GrKILE8RY86ohN9nOxePxuRktFLLH+a8BY/Mqk5n8oEHrSKmIhDTd9BkabZduLfY4gtfwcS/egf/ANQuQ/7RK/P30hYtrWS0GKinsM4TsxaWwlh2UqrT4hKs8mWAGus+mgrhSxk51JVE7X+x6KGGpxpxpuN7a+YVlUKQAAwORssZYGoiPdWXVy18TD8WqPJGmtFvYe4VcCtsCZ5ifhT4JJ3Z55k7jLqFATJJ2BJgecch/eAK01YxlHM2/VkBVwFsrme2o00kQY3k8hWV07LvKuzuHfCW7ZdgoUaz7IjyiCxPKND51IU4ydpav6f2/p9glch+zvHO9xt9bTsqBQ+RzmcDQeGTsPOYzARQ46hkpKcY7u3l39Ry0Vy42lYq3jYTufDIkb6rE+6uaqFWPHZaPVF576ELbBtXDaa4pZvGJARmB55difIfKt6pSlrDRe2Ik9Qy3hpJBcDnECSOuv0rTTwzvrIoV3NlhAWI38j1gRPrWrJTasSxS+3fZlcQhNuDeSMp2JHNT150zD1Xh573jz/ZujV7WGSe62f4fd9jJcdhHsubdwZWG4ma7NOpGpHNF6CqlOVOWWS1GQ1MAFhqhBavUITfZ7tJfwjhrTkDmv4T7qz1sPCquJeYcZuOxtvZPt7YxihW8NzmP0rh4nDSpfNqupphJS2LalwHY+471jy9GHYcy+VTJ3FXOZfWryEuKCHpU7OXJFOSHLdhjuYFOp4SpN8WiAlUS2E4hFHs09YeMaiiuRIyk1qCKucRT1HM7BXsTFhAqgV1acVGKRlk7u526wFXJ2IkFU8SeqEGMdi0tW3u3GCoilmJ5ACqLSMGv8dbiGOOJufykJWyh2VesfmO5/6qgy52eMqoiahYjE9o1Ub1CFU4x2rJkA1ZRSOL8cZzAJqFEJcxJ61RDT/s17P4LHYRlv4Vs9t5a6GIzzqEBUzosSPMdaxV6soS0NFOCktTQP8A2lw0ZC2BsqFjKSiz/qjf31z6mLlT+d2XW49Uk/lRYmw4I0B0GigwI8qXUoqor6t9L2XkUqjTs/WwOxMMATpoUbUa8wazwvG6i3pvGWq9RySum/VGZtcuBnDZAF3k6zmgZSNxoazKnCyR6HO7XTAUxF1pzlMzeIKDqJ5nTXY/CmzhBWlHba5xviUbwTYtcSw0XTqx+i9arLzZ59o7g8WouBnzOR7KAyAfzNynzOlOjdopg/aHtiT4FAJ/3KPX85/4jz0I1U6WZXZaRVcZxK6xzXCSSZVWJ8TdTToUY7R82Np03LYR2cGIwuIt4iJJY94g1ZrbHx6cieXmBTa86VSDpvY3/wAObjY2O9xBFUOGzAq1yR+JYGWfWR8a48qasuurff3PxOZKLjJplO7b8RF9bTqRmtmCZ/CTH1iPfT8O5Slla0toW43I/C8Vv2wCzMUkQ25U/wBjy6H6G6S5aAahbdo3BnQE7Mux9AfmNxVKDLO3eOG4RIyuPPQj16fSqcXz2CQTh7SXG757Fu5yPeKCPIHSl3qUtYuyPRYONPE0bTXEtL8yUsdh+FY20WFn7u43yMVA84OnyrZQxzlo5a9GZcVgeylZK6fQz7tP9nOIw6m9Yb7zYk+JB41jqo3HmPhXQo4uFRe7GGrh503Zr9lKBrUIFhqhAjC4t7bB0YqwMggwaqUVJWZadjUex32jFv4WKYAx4Xjn58q4uL+H5eKn6GmnWvpI0TB8UJAOoB2IMg1yFUcXY0WTJW1j43b5Vsp1O8W4ocHEl/NWhVLbsDIugDjuNgaA6nSi7dLYigFXMUFgE602itHJ8yPoP8PxAZoGw1p1O2bQGWwc1zWtGYDKQ/aDjAtZVnxTMdBXPx+NVK0VqzXhsM53fIs5aK7dzl2OZqlyWMh+3XtMVVMDbOrxcux+WfCvvIJ91UEtEZpw3GZQIqyyVucVJG9QhF8R4yahCBxWNY86hQEbvnVELJ2V7FYnHjPayi2LndsxOq6Ak5eeh+NKqVow3GRg5H0FwLglrB2FsWRlVRvzZiNWbqTXKrTlK7vqaoJLQkVRSAGIDeexrNaDtGbV+/mE3JXcVoN3mdNQC69BAj0oJqpTfDxLy08AoKE93Z+Y3iMapUkmCBOuhiJMzUqYiMlr83fo2HToyTstjLsbdsF7l0FWfMYEaa6yZ293WlrM6aT0O9GCuvAiuLXWzB1YIDoGC+ySOmw28/fTacYtWtfuE4jDqSysThcTibLOL11LqASvgUySdBIy6aHXWKY1RlbLGzOU/hid29iUbiGHc9zdGSYy92YBk85XwnfrtUVsmfoLfwrjUVITct4O2hSAhOxUm65ExzTc9I0pXazqaxWnea6fwmnH/wCR3+hT+0uGtApcsd6zAy5bM4gTox5HQDlvXRwspu8Z2ty5CcRShTcey/ZJ4P7y7BWyW1IEyVLKBzMexHSZpVWEKcd7tmqlOVSW2iJFeLLctPaUxlLKhAbLlEGCTMTqROpg60mdFq07eP4OZjqScs8fMhkxxEswLBBrvpqPkDHlpTYU2pJw3MuHSzrMWThd/DLbfX+GAGLHvCFMeJFBDLGxyyNGAEmpWUqkbx0fQ6scHScuJX8CC4t2pw9m6Ut2LN23lBJll8WsiI5eQosPhZzhmndMwYvDUqdS0HoMp2vuPbYpgbRVQTJzNlA/FpFM/iQi1Fy3FxwzacuSH+z3GjiW8SpbywfCWUEaSJYnU6UjFYeNNdTo/Dllbs9yzcSu5FMFpOjaSo5mDzOu3KuZGEHZ2O/BOVraF27G8RtvZ7oAeCNB0PP4zWzDVEllaON8SoSjUzN7lV7cfZfbxVw3sMy2bpkshXwOeunsnz19K3U8YoPK0cyVDNqjIePdncVg2y4iyyawG3RvRhp7t66MKkZ7MzSg47kXNGCKV6hDQewvbN0K4e60oTCk8q4+P+HKX+SG5ppVraM1lrdwgaada5aw1boPzRBjZubTFEsLUe5M65DtngYRTduEsRET1JrfHDZKbbF57uwQ+EuXQSo20E1ojBuOgOZJkvwDh7218ftGnUaTWrAnNBPF8Wtm2WOp2UdTVYuvGhTcnvyCoU3UnZGeYm8WYs2rHWvITnKcnKT3O/GKirI1jPXvzythu7cABOwGtURHyn2s4wcVjL18mQznL/SNE/4gVEEwSxeirILuYk9ahCLxF6TVFDM1CGwfZVde7hUs/cLN2yt1ke6+TMCfGZUiWjMB8Kw4hyjK6NFNJo0/CcOs4dGFq2lpSSxCKFE8zA51iq1LRcpMfBXdkLsWy8OTC8h+96y0qbqqNVuy6DZyULwW47Zw9vVwGYkbnTToOlHSo0tZpOV1u/wBOpPSOisRXG+JLhbciwxZtFRcxJO8QJilu1O0VTtfv2+poo05VnrLYqPEcXfuMouIUEZsrH5baxXPby3u7s7tClSjDhdyBsYoCVNm02UwM+aSBrMqI2G5POujSS+a6v4Dpwair3Xhb8/gHucDDXZdy1tmzrkAFsKdWOu7LsFjbXoC5VoqDyri8PUxVablq9ly+3+xniNgFu5t+ynjZhLFcxgK0bCph1mg5yF1ZtPIBnheQrnKqWJABMEROpnQii7TMtGC4JPUncH2ZcW3a3iLS3oy92QGcEmBlJYZWM7a8tquGWrC8vTqVKUozty6kPiGtWbYsi2z3G8Fx2aVQmA/hmJzKY05LrRyi5yunZLW3MXKORarf7BX3Zcws27jhSgYlLT6wRAZS3iUnf8AZpLbV5yXqworaKZzjGIwtpcgvKXnLAVRljqBrygyefKqhGrUd3HQqpky5W9xjg62g7l3bIPDnUeAk6zMHTLHvnpTKinGMXDT7mbCUIQlJPVheLwoWyVtsy5yP4bEBhsWLLG3l5Ex1BVZZ8szo9jFQzQ/YPw7hljC2Wv63BculAWWcyCREbCTPIzV15zrSUVy2t9xeEp06Tbl/wAt3+A+3hlQMMPlUP4oubW211RwJC6+z1PSg7fNZVF78TR/FdO7g/fgAPh0wwVbcFtSSogTpOWD6+7kKGUnWb10NGFw9KC+Ww9heId4hsk5bbMWJiYbLG525fAVHFxVny1DqxSedb/gO7BcQKYruwQRqJHPy86XiG4KNRe7mfFxVWlmNcYjQkajn1FbJJOza1POJPZA2PwdrEWns3VDIwKwehH1q4TS2fgVKHUwvhn2ZXn+9Pec2LNk3AjsJ7zITBifZgDXzrfLEpJWMyovW5QQa1CRStUIbR9k/asXx90xDnOB/DJO46etZZ0eK99B0ZXXeazY4RbmQJPnRxoRQLqM5xezOS2BpOY+7/zUrQzWiVB7sJw+HAAApijZFNhSrFFsDe5n/abiPe3dD4RoP1rx/wARxPb1tNlovfed/B0ezhruyCI6zHlufOsXgazWCehr355Qr3bfiBs4DFXButlwvqwyj5kVTLSPllm1qyDq3Kshx7tUUDPUIeQVCG9/YvYuDAZmjIbj92IAJE+Jidz4swHktcvFy/yWRrpK0S7cYtO9mEMMN+sGubjYSqUUo8t13GnDyjGpqIvW4t2bWYgsoAI5wPF+tViIf46dJOza5d24VOV5TnbZ/wCiSIyqOSqs/DYfWttskFbRJX/RlTzSfVsrfHhixZBtMM/eTcETKnYpOxGmnPWsDc1Ted63u/x5cjoUXS7TbS2g1jsE5w7Zh/EFs6kyDpqY3HpWeVC1pSWvjc00K8VXVnpcp3E3uKEyW7bzJZcoDABZleo/6puGpKV9Xc3TqSbtf6g2Cu2XXK1syAWEMCubQwVU+E+H2R013EtnFwjdy1f27wW5t25FO4jbuWbjZbmYtq4HhK7eFxOpkn5HnXSgoTitDDJyjJll7M4S24t37jFriMdGMrGoAA6+IEVgqytUdNK0WaoLNBTvqSV/C3LlwIWKAh2HdyVYsQJCsDkI8M7nUULnTyaPMtNNdNyXmpdOu1x7G3xcUx/EYZUUwgn2QdC2pgHz1EzrDMkZrRu9iKUo77X1BruEbEE3cxtKvgESCwBJJjmARz86Cnlp8NTn9O8KcW0lB6+9ABsJYGsWxuxBEPtm8TKCZPQHc7702VWquFOyBhQpNZpIkcfazhe5KABCAMvhB0CkFj4YKrI8zSKM4x+Zb+Zc1Lly920GMXdtkDv1a2UQrBy6ho8QIgMTAMGRHLnTIxdrwV1v79oC6vZuxWuP4l2QIhi1aUNAY5dyeZnMRO3nWjDKzvLVv6CcRLTh5c+oPjOLsuUGYPXerhhlK7NH/kEoqMkSvZ/iQuq9vIHdg2TMxXUDwqDI8RMgCZ150uphZKay6EjjL63AcNg8TdcW1DMfxAggiNII3FHOVOC13KrTq3WujNU4Xw7DYFRevQLpAB2zGBGVANunXTWs0Xls5+m7/oy1KtStwQ2+g5geOG5c8ThJOgbYdBFc/tqkqt3LT1SDlh4whork0bz2yA4XKfZddvQ9K0urUo2zpZXs1sZcsKnyt36Mq32o4y4mAxBkwVVAeXjYKfrW3DxlOtG+25mqtRpux8+TXeOcemoQJwGMa063EbKykMCOoqmr6Fp2Pqj7Ou06Y/CrcEC4vhuL0YD6c/fVR6FT6lgxMZ1noaktyR2HVAqFEJ2o4oLaZFPibT0Fcj4tjOyp9nF8T+iN2Bw+eWZ7Iotw8z/5ryyO6gK67Ewm43PL0FOiopXkQ1h8vQqfKvdnlNSl/a4SvCr5DSC1lfODeQGoEj5wPP1qyHCahQ2TUKOCoQIw9lnZbaKWdiFUDck6AVTaSuwkr6H1B2RwJsYTD2CAGSyitB0zhRmg8/FNcacs021zubLWSQ3xW/dW+BZTMxCggmARP9pmuXWc/wCVlh0Rtoxg6N57akhi7q94indQYPKeevLT61przj20YvktHyvzEU4y7NtcwjGAvbCjZjr/AE9KdiVKpRUYPR7+Aqk8lS73X3AcHADhifCcpn8o9k/A1iopRUsz20fgtvoaaurWXnqvHmC8QwE5s10rMZW6a8p0IO0GqlRUJOU35jKdZ6KMSk9peArYYX873GjWYiQR7IWIBEiJ505VcslDqdPC11JO6Bb3E7d5QtjDMttlYl/EpneCw3AYfiOkzyFaKk4RW1vr/sipOWrnf39CvYWwpJQkKc5Utmz5iBtrod225R0MydRxSkkLUU21cK7u0CzIwzqwUqpyqz+EiASBlg8uvwB3eklo+ZIaap6oN4ti3S0veqGT2uZOk7bGdDz9edJw8F2it/Qdaosj6gnDuK2tyUCOubKv4Co8A8XTQyCfSRFaa0HnzfYChOOW1/fMLfi62LRJuLctncqfFJGVQB0iBvsJO9I7OVaato+nLQa6kKcc3vqV/DWQ4e9DTLOttdQqASzMwPQE89vMV0XStBRW5i7Zzk5PYKv4+9YCFUFxWEhEjcgqFYamQCTHKQeVZoUY1G0nZ+oyrXlTS0FFiUJvwX/wm8ULm11BENpoOh5VbgqbtFhRfaK8gJ+H/wAwKqm1cur+I7AZmQRrlBJWTrTVUXC29V/q4jsm21yI/FYa8bgsQqrnlVgFgPXprMU2Dgo53vYCVKcp5FsW7s32dY2zltpnBZXYtcS4IGYEMQyDnsswJPWopZx0oqk0m/s/7+pZMKDbu3Gki66MwLMri5L5S4uIMreIqY0IkggVlxUHZzTGrjpqNtF5W0vs9dg/tH2fW4ouq0OsPLGdNMwM/GPKsTpqKbT0aMtOtrZknwv7vdGc2xmAEtHh9aVQlSmnnjqt3yBq9rDSL0fIPuXUCFVGcGPD0HUTTVOnCm4Q1T5Ccs3JSloRHaTH27eDutct96ltCWtkDxLzBBrTh/8AJaMHZoXU4bya0PmvEsC7FVyqWJC75QTIWecDSvQLbU5o1FWUeBqELv8AZX2rbA4tZP8ACuQjjl5N7p+ZoJdUErPRn0dj8VIVwPf5GhlK+pajYTd4sqWyx6aedJrYhUqbkw4UXOSSKFjsW1xy7nUn9gV42rVlWm5y3Z6CnTUI5UBOSxj4+Q6DzqlZK40WoCiAKF3erIapcivoB5Mp32r4bNwrEx+EI/8Asuo39qotM+bsu/rVhIZYVAWIioUeNQhbfst4X944hbBYr3Stf0iSUIAXXzYe4GkYl2pvvG0lxH0Ng8SHRLgBAYTB0IPMHz3+FceUk0mbLboLu29GuKJYIY92vxpjjdOpD5ktPfUXGW0HtcruEx63JCjLMliIDEnc61xo1ZVHltZc7NXfqdOVHJre5M4FgiW1/CSV1M7yd+etdOjNUowjbRu2/izDWTnKT57jNzFFXKukHYNyI5TWSeInTqOnOPdfqNjSUoKUZeQ2GacpXKgBJiDoKqDquWVq0Vvaz0CajbMndgPEbQa4LVwTZu2wA35Xkxr0IjXqB1o2lnUZc1uNpSag5R3T1XcUftLhDhg3dzmy5TposkjNB01B3E1cIZpqMuW5uhUeRyXPYpzYq1btLZNtlPeIxckiREFhEGSTI6RXUaz3klr70Mvy/M9Czg28ovMltYRnVRIUlcsTqZJkfuI50pzlwR9+XvmalGK4mRd7DYu9N9irW3XMFBgiBoBm1nbTrpFaUqUOHmt2ZW6kteXQCw/AUaDdZkRgMhQAwZhV8Rj1kiPM6VoVeKu3y3AVJtJIZs9nrTXAnfAy3iyqZAzciRofdUjiG43sXKhZ2RK4+4th1tKD4EI/zQeWpI67fKkqo5cVh8YJabkW2OS3fW4q5o8QBGYLqeXSigpuL2QFVQUlzCbmGtXkXEXnvDNcInkxA5kmY0I91LVWdOeVJPTzCcYVI3vbUMHErOHAA8ekjaASdQQdSD/c0CU6rulYdCVOmssmCcK4F4hczEF7mWCCcqsT1ObQ6dfOnyqyaULWBoRSm5N33D7zhUzaNyG5J1IXKBpvJPPQb0pRTjY6cm1LYd4RxNxibMIFMlTJkZXGVpAMTBn1A3ilNOlBu/IXVgpQd/dtUayVi1DCdxHUEH+1UlalZ9/2PPN3qaEdh8GMMweyYtPqR7QHp0rPO9OSqwfCxl+0ThPdBuNxBQZggZdyQNhyapWlKGsYprfb6g04qWjZEcTQYmzetloF22yT6rFVhsS8+dl1KStlPnTiOEazce08ZkYqYMiR0NeqhJTipLmcaUcrswUijKORUILQxVEPpH7NeOffOHhWMvbHdt10HhPwpT5oZ3heOxH8MqeWlczGy/wtNGzDrjTKyzkn96CvNZcp2UxwEAQKHVvUsbLe/wDf0orENWavfHlCO7RYDv8AC4ix/iWbiD1KkD5xVMtbnyhbPXeB8dj8xUYyA1eWrRUkNVBYfwTg1/F3RYw9su5100CjmzMdFXzP1qpSUVdlpN7Godj+ylnh2JS5iMfZN8AhbNs65mWPaJBbSdMtc7EYuLi3G9lzSuaqVJp6msWbYZY6+LTTXf3TWVwU1Z+PvxG5nF3HLeIHtaxOUjmp5H+1KjXS41ts1zXvYqVN7c913gmI4TZeA1sGPZJEj08vSq7CG1vB8vD+hirzWqfiJxOCLWjaWARqkaDQ6Dy6UFWjKpTdNbrVe+odOsoVFN+Y9g5u2x3ilbgGVgeo/EKbGKr07TWq0fkLn/inwPR7HMOcujcvkOvmPpWejKVN5Zbfjr3r7fYp8Wq9/wB/ca4tf7u2H7sOBC+WUnf6UeIk6cFJK627rB4aHaTcc1ufmQ3EeH2sWuae7uZYB9pecBlPqdaCE4VVd6P6ef7NcZTocO697A2J7L2bthcPilBI2cGNeoYASNfnRQboyu3Z9eQNSr2msdV0K5xX7PLxde6vjKoIyt0gCCBoRoNfLatEJ5W1bf1KdSMkrvYj7uExGDKoLMsVPi1KKYMEHlEn5UmaVS+fT8muE0o8GpA8cxGe13aBAkqGfXOzTmPnuNT00rTh0lUzSevLwE1s0o5YrT8i8Fwdxl7oGFIZ2kEGT7UE9CPhzqp14zTv08xkKEoNLqEcf4SVL3O9LEEBdPaBkknWen7FKoV4tWRoqUbQzdxG/wDo7sCQ3ijMQBrHqT1p/bxiYezlMa4nZLW2tKwYIYESs6zmyxofdoZooOMKubqBUUpU8vQD4Twe4123cFtjbVwzHTYMDGY6AxzNaJ145Wm9TNCDjJMt3E+MKDHcMBK/iblAJkabe6uZSpyT+bQ6qrxunz8CFxF1SWdbnhnmSWM66QNda0JPZo6cMXQUVmevcT/BuCMEN4mWDIR5Sw094I+NYK9bMmlsJr1k2orY1rHxkJ/LDfUVpq2t4WZ5yl83iRnCrubDW+ctIjpr/wB1lirUFG3MfNf5W+4kcKjLKx4Y08uo9KdSjOCa5fYTNxlrzIi9hRbDgEFScyrrIMaj0pdNwjwtrcZLNLU+bMQZZjr7Rmd5nn516iOxx3uNEVZQmKhDsVCGlfYpxU28S1knS4h/3LqPlNKqcmMhs0atxDDySRzrHVhmHwlYr2LwxTWNK89icNKDvyOtRqqSBB8/3pWQ0j9lY31JqJXKbNRNe9PKnhUIfMP2g8I+68QxFsCFNw3E/ou+IfBpHuoeQyL1K86yKiYySBWWiENFn7N9q3weFv2LSgXL7CboJDooEZQY9YPLMaRVpdo1fYOEsq7yJuWxE66md9Z3mevnVbBGx/Zl25S8iYO+zfeFBCs211RJHi/OFGs7xOutYq1PJdrb7e+Q+Er6Pc0i0QZzDcRPI9PfWeLjK+f16lyTXyiiFVfEwA6kgD3zTFBJbg8U3woHHEbDGFvWiegdT9DVNpvvHfx60VdwdvB/oJZZg7Hr+9xVtZrPn197oSnbQZxFr47iOfmp6+VBVpXXfyt91+tg4S9Pe4CtwmcrjMNx7J/1KTWK8n8ktem3qnp6bmpxS+Zaevoxu9hcwl7JB/Mhj6aUMoTkr1KXmn+tAo1crtGfkztjDsq+0zL+V1DfNaKnTahpe3Rq6+hU6ib1Sv1TseNu8BCISOjaj3EkFaihWStGDa8reV7NF5qTfFLXu92Yrur5H8sjyLIy/NppvZ4i2it3Npr7g56K/wCX0af2AX7PWWOZ8LYBGszGv+kVIxqW1SX/AOv0H/IttJvy/ZWe0nBbaexeSygBkCWOxGmYzz+VZ75Z/wDa/idHD15TjqnfyKhc4a896suBAGZpMdTpA6wOtaO1ilkenW3UZWpu17lg4XwLvMDiMRc0aCUcnwi0kFmidpD684HKilDhTitVrY5yxGSdr6EV2e7L28Zd/hYkMARnyz7IjNry/wC6KNSpdU5Rt4knOFnN6lyfBrgEiwGYc87E5vIDl+96y1a7VRJbdeoMIdorv/Qy3C7WIAvWv4bKJu2YDakE8ttem8dap5XF5S1JwdpEf2c7P4bG5cU1tkW0xlSIV2GgEdQY256U2CqU80Zvhtvz8F4/6CqVkrZfm96lwxvDYsMqL4rlwHbaMvyGUUFSnKNJpbt+gNKupVU5PRII49iRbsXWJgBBr6SaZVu1JLuX5M9FcS8yvcEvNdy3XzLaAi2uoZ/8x6L0pPZLTPrbkh8pbqPqP8R7RsNQvhBj/L0350qdapN93QuFGKQizxnvfCQsnWNjHlQ56k9JWI4RjsYn24w4THXgObBo6FgCfnJ99enwMm6Eb+ByMQkqjsQRFaxJyKhR4CoQn+xGJ7rGWX6XF+BMH60up8oyn8x9I20zClWug72GMRhlOhEGs9SmpaMZGbWqIW/wwTIrk1sB/wBTfTxXUQmBbkNef6UiOGktLDXWiX0ivXHnz01CGW/bp2f7yzbxqDW1/DuRv3bHwn/S3/3qglsYxYSaCWg5O6F3sEYmqUwZRBe6g0Vxdg1RK0qQxFu+yjDg4nEMFDXVwrm0p5tImPkP9RrPiFmp2GU3Z3NAu9oxYw1i3ZM3HtI3iGloFBJZT+OZ8PLn0POcFTuk+Z3fh+A/lLtKnyr1b6dy6vy8KXjuI9483Ga63VjPrHQeQ0oUnueso4dU42glFdF7+4jCqHlI/SoFUbhxEpwbtHicE0Kxe1zRtQP6Z9k+mlHdpcLMeL+HYfGq7VpdV+eppmE4qt20t1VLW2Eyu46gjkQZFLlWnFawuu79fo8dVwsqNR05O0l1/A4txCdGWejjX50EatOb3/8AZagOM0tV6BiSOa+6K2R05rysIdmROPxWKzkWllOUkT9axV62Jcmqe3LY20aWGyf5Hr77gC9iMYd7TH/Vl+grJbFN3m36D1HDLZohuK8Zv2RmfQzooLkk+v8AeKXCNSc9G11d7DlGkltf0ALWOxGJUm1DGdQ10r6j2d6YqHFaTfvxYbnGC0ViIx1u/ZuKbmFKAkeL2lmesGT5TNalQ4Ws3k1YkcRd6fcfTgOLZLigkgjTbxITqAY10oFKOZPLsPxNaEorLLcv/Z+0v3e1agG2LHcsvLwgKRHTRtKdTrylK/VP7nFrU1G67xjsTwNMHbewIJXTNEFlLEjN1MHeihWz1ajkuhVZf44ZRvtNwH7yz5br23ACow8SjnOQEGd9QfpS80XVlmV0n3bfcZSqOFNW5iuzvAUwSHO5ZmgE6sztO/XUn3CmOyblPyS/AEpuekSWeSRpqJKqNQs/iMbnf4n1pDqTk7Lfkune+/33lKMUvu/wjtnEXVk3CMsBVWIckbsTMAHpHKfKnKvOnC03dvRL3sVKnCT4PMgOPcQtuO7dlygy07E/3FIU83P+2aIwy6ld4p2hz22t4c6xq53IG4Xp+/Wm7OzWhWXW5JcFFx7P3ZgGVkVkY7qGHLrrQxzPgS/oqdk8xVLNh/vNoN7Vtrob0Ag/8gtHZKnJdbAt3kn4kF23vi9at3riBbveOinm1tSwBb4A+/zrpYDNCbgndWT8zHibSipWs7/QptdQxnIqEO5ahAzhRi6p6GfgaGfysKG59DcD40HA+dZIVOpqnS6FkOVxrBHXnT3aRn1RHYzh7j2fGOh3+NJlSfIZGa5kRdxvd6FXX3E/MUlu26GpXLqGafEseYMj5wa6KvzMLS5MUFHM7ny+AqFAnE8Gt1Ht3FzI6lGG/hYQRG9RlpnzRxrhD4HFvYuTAPhYiM1s+w/6+h6UE1miMi7MJe1WRSHNEdicNrNNjIW4iFWKIgRwu/dtX7dyy5S4HGVhynQyNiIJkdKCbSTuMpU3UqRgubS9S1XsS1y4c75Wuszs0cyJHoJgeQrkPm2fRMsaFNZVdKySHeJ8LtWXyo5uKy+Fo1mBO243HwpTrZ3wbLroJw1WrV456PmgSwj2nGbTNPy/80xSUlobHKNSNugZiLTMvLyHP1q00LhKMZE32F4x92Z7d0kWmGYEAtluaD2QCdR/9RV377HO+MYP+VGM6avJab2uvHuf3LbZ7UYO4crXAp2DMrKPXxqKWm3pUXmtThT+F4umrqN+5NP7MjuMcRvYe7bW4hezcMJetaJJ2VxrlPQzB5HkM9bBy1nmuly2E06tNvLaz7yZt2wUFwC6yn/DYE+8b/CpDDRcc1pNd0ipVHmy3S8UGm2qgEtcAMROu+wMDSn9jGCTbkk+uu4jO5NpJMfsYu238MXFLDoRM9CK0wqwmlDN4MTKEovNY6+HHNFJHUCfjVOm9rJ+han0ZwqkQUgc9JH6ULko6SjZF8T1TG1t2QuUOAu4Gb2fTp6UvtKDjlzq3jsFere9tfAHtXLSnW6pPlufcDWaM6UHdzv4IbJTkrZRNzFWw4Zbdy4xGWRG0zqCRPuB51I4mhfhTb8HqTs6lrNpIce5cOyi36DO8fQfOjz1OUbeGrKUYLd3+i9+g21tl1IIJ0mMzH4aD96Ut0Zw4mmvrL9L3oEpRlon+EOPijaTxQDyUf8A6PM03tZUoWe/JL894HZqpLTbr+ikdou1GUOcwkAkxsoHU/2FZ6VCpWneb3NV4U46Gftde6gxIJOZoYHkeXu0j4V1FCMG6b5CVPMsyLXhcErYdLyiCWAI/wA0x/esUrq6GJ6llvYsYY4O2dGuGza05+KNPdJ91NpqTkrdE35MTNqzuC4mwDjb8DrB8yoJ+dXN8TXeSPyoxjjuP765mDEqAANIg/iHx513MLS7OFranOqzzyuR4FaBR0LUIKC1CBvCLRN1QBMkD4kChnsFHc1vs7cWYdSp6jb4GsiimanNovWBQx4WBHnoaYoNbC3NPclsMuuoI+YpkUKk+g7dwStuAaJxTAUmgt/MUYAK+FQiAY8uXwPh+VC4phKbQl8O42OwgQY+RBX5CpZlqUSh/aT2VOMsAqkX7QJTSMy87ZILLroRMa+pqrtbh2T2Mf4ZfJ/htoy7TuQNI15j986z1oWeZbDKcr6MJuW6UmG0BXrNMUgGj3Dv5iz1/tpVVvkZs+GtLF079SbxDgXVJmNNon3A6Vy7NwaR7qq7wJewTafvLy5VuRkZsgPWcqzl8zWOyqrLB6rff7szSnGccsXtuSePvIXSBoADrB9+nLnR0YSitRdGMlB3erHMVa/FoBGkdJj9adFOyfUGnPkR9yy++w20q7GuM47DN1G0EmKlw4yiSvZ7tFcwrRq1r8Vs8hzZPytzjY/Om05WMWO+HQxUekuUvw+q+q+hobY9sq3bNsXrbwcyQGAPMjQtHxq5yqxd4RUl6PwPIyo5ZOFR5ZLkwzEXVlMynVZiJgj6GpVrJThmT1XS4qEHZ5XzIJuCYR7xdbkMPEVBAeQebe0Bp6+dZY0aGe8ZPra5s/kVlCzj3XD+LW3uWGZD/GRSVykjMOn7502rD+RTvfijzXNCqMlSqWa4X15MoNjjuJRVZr9xQRIZ0D2/Rmjw+9hWNTqX4Nbd+vvyZunSpPRqxYrvGnU2+9thluLmDL7t/LUazS5Tm1erFPxAVKOuRht7ieFtoWuSsAkgjQAc52j30cHh0tIvN0FONa+j06jWB7UYMqxR7UaZQjrr6wfSmwqqmpZqbXRJNeoEqUpNcVzuL7V21hmxFu2h2ykMT6f+DR/yK059F0Wv6KVCEV18QDE9ubZ0tMCIJLMRy6KNz8Kk61S1kn5hRoRvdsgOKY681g4m7chHbLbVRv5yNTz8tKXHDttN7943PFaIqrXTGisP3zrSlYG9yXsWYwoLWmY3rgVESMzeYmI2J9BS8rc3Z+pMysXTg/BhZtW0OuU5tdfEdflPyoWm3dg5lyBvuXf49cWSe5wisqdHvEASBzCy3vitVKahGT8Pp/YicbtLxC8NaDOWj8UE+cSfrWWHFIbLRHz3jI766Bt3rx6ZzXpafyrwRynuxIFGULC1CCstQhZuweBz4hWjRZb4D9StKrPhGU1xGscOt6wQPeKzQQ+bLLhMIOWlaUjO2SNm0w5zR6gBAYjcVZQQy1YINctiQelVYu5xcwG8/vzmfjU1JoJdyd1/X9BULMn+07scGY4ywCrTN1QDv/irGjf5gNxqNQZrTZhJPdFCsXi0qwhwBI5EESGU81Igz51iqU3B9xohLMeuJQpltAly1Go9aZe6sSLcZKUd1qHtdF1QREjQjnPSsLg6bsz3GFxcMRSU15roxrIx3J2jmdOlWrch0Vo0SmExbABREhQq89hp+/OlTjfUtxUUkXy7hwpyMykqqrvzAH95pcqiSsuRyI1HJZ4p6tsdbASpHWI+GtAppgKvaVxnD9mngsWBHxPwpqi2rjJ/EoXUUiLx2EgyQfhFRG2jVurJkp2E4gwa5YnQHOvkGOo9J199BNyhUi1zMXxnDxajV5vR+RbMXxZ1X2cxDBWU6TOkqfeKuWLnazWq0a/KOBHDRvowTHYv8aKt1AcrgGLlqQCTPMaiRoYIOooJyjKDluua5+T6DKcdcrdn9H/YVwviVo3e6DAXI1Q6PlIOsfiGm4008qbhXHMnFd3vqJrxdncetlWZhIkEjodD1G/voIzjKTi3s7dP9+ZbTSTQLxzCd4sEkRsdJHX3Gl4xZrOX+vQPDyy7FdxC3GtXVu2sndtCGcwuWyohgeWuYQddB1pNWCUIyTHQlxtGY2BaYnIyj18JP61vl2kVxIBSg9iw9oeDDucLDRNqfImF1n30mE+zk5W3L+bS+w32c7AveYXLrslgas0gZwPwppz68vWtkK2ZZmrIRNZdE9SW7U3Fv3EADJYtDJbVSoEfmiDGgAHkPM1lnWbd0g4QstRXCbGFJVS9+4f8MDNPqFSY9aSm5boN6bMuyd2gDMgVogAwX9BExsNB0os8YK70+rAs5bDV8ltbkqDoqD2z8OfpQu8tZ6dFzJdLSPqLfCMVExatqNFEaDzOwpvZSlrLhXQDOltqzM+1X2jGze7nA5GtIpVnYFg7tuVII9nrzJPSulRwscuuhlnWd9DMrK610EZghVoiCwtQh2KhDWvs44Jksm4Rqxyj0U+I/wC6R/oFJqajYaF4wmG1oIoKTJzDW6chLYai0QI6BVgiiKsoadaosaNQgi4gOn6f3qmrlp2BsRh+Y+NSxaZl/bjsaoJu2QQASxCCXtE6l7afjtkyWteZZdZDU7PRhK+6KHeuFNLsBiMykGUuLye234h8xsYOlZJ0XF6bGiE1IgeKcQJ0UwKZTp21ZbIzD4m5bOZGIPPmD6g702UIzVpIlGtVoSzU3Z+9yQXtLeG6ofI5oPr4qR/Dp950F8dxK5L0f7JTgHGWv4m0hRVEljlzAeBS/Mn8sUqthoU4OSZrwXxeviKqpTS1vr5GmZgW8RGo3PKBM+e3zrnpqx17NLhWwvAccNtFa4uW2zG2jzmLkaHwkSBtr1mryZoKTF4jBxnNxi7y3a2tfbUJ4Zxg3rion8NGnLcaRmyzIUeulKUG5qKdhdfCKlTc5cTW6XLxG8df8RMmPPUHzokmHRhpaxE4HiaW7spu0g+m/wBaDERk0kFj7qEYz8iUft1h81tXVwxDK7fhUgxI5k6b+dSVJuKklrbX9rvPPXSdrk3wPhsOb1phcW5qSCNQeZ68/dS6dCd1l1LnVja0tCVHD7QuLfu2wLlkstpyfFldYI05QY16VphJ0Itz06a79PQTNKo1l169xW71rH2bheFZWckzMZWafkD/ANVklRcJZtVf0HqcZK3QnLeKRpPjga5k8SGPLXn0oLxvaSfitiWdtPruP3LaMCsg6aqdND1U03JHaL/H0YvM+ZX07DYCfFh0K/lIMD+npWqnVqRd5N/UXKMWrJBuKNq2iW7OEtsLQAt95JVANo8LbUDxUc3y+ZapO25XOL8G4ljHBfHLbtg6WrdpsvvJYFj7402FM/kUpLWLb8ftpZAdnOL0dvL+wzB9ikHttcuf1NlX4Lr86zt1JfLGw26W7LFhsHbspAZLS/5QFn9TVZGvnmTNfZDlnKZa2NOd1/7TvV06cVrBW/8As/wDKT2foiE4z2xweEUkvnfr1PQfoK0Uld2pq76sCems3buMw7UdvbuNsm1le2C86GFKa+FoMmdNNq3UsM4Tzylf8GedVSjlSsVDLG1a0JHLaUxFBKpVlCstQhM9luDtfurH5oU8s25b0RfEfPIPxCqbLRuOCwi20W2ohVUKPQCKUGSVhIEx8KtFMLw13U7+/f4EA1aZTiHI+kn9PrR3AsKD+o90/SpcqwoN5EfP6TUuSx0GeYNXcq1htlqEGiKhZwioQDxWGkbSKpotMoParsgrhjbtggks9k+FWb/EtMP5N3zjK2zA1QV+Zk/FezhTM6ZmRTDSMr2jyW8n4DyDCUbkeVU10HwqLZkK+Eqh1kCXbBFWmKnAf4RizYvW7sTlbUdVIIYf7SaGpHPBxDw83RqxqdH/ALNYW/bdFuCHWNtYII3kajT4GuHlyu0ke2pTzK8Ho9U0D8R4qStu2UUC2ECayPDJzbAycyzt7NStxpLorEjSySlNPWTd/wBeWtvE5g8RcFu5b7y2qswfISS0kTKAAwKW6OZJ32CnldSM7O6Vr/sUcRktnMdN8xMCOUTsNzNNhFrQOVr5nolv/ZUxxkBzdNxTbA0A9ptZ6/L9K1Og5cNtfoeXxuPVWs6ifClZLn7YnjOLe7grWLVFQ96yNGok5pn1yimUaChUlBu6OZUquUFJbh3YntUS33Z7hslo7u4GIAadFbyJpWJwOV9pDzCpYm/DJFgv9rb+GxBtcRtOttjKXEJZSORGniHluJ2rP/4+NWF4yv1T39+7jli3TlZxt3lk/wDf+HRQVxVkiNs4B/2HUUhwxkNIJ+j/ANegblh5atgyfaJee3cxCoFwttdLrgg3Gna2CRoNpO5IHWnOOJWWDfG+S5Lv7xKdJ3klwr6kHwntxbvYZsTi8LnKOFe6mjqGOkwQYXMoBUzHnvoqUGp9mkm97vmLjVvHNsunQsd/tTaspaKYXE3VvHLbNs97JIkCWuTqAT7jSaVDPfS1ura+wU6mW3P0DMfx9LFvPftCzP4btxM3/FmE++o6DvaMU/VlqatduxTcf9qarpZtg+gJ+ZimwwVXuQDrw8St8R+0XH3PZIQfP5bU+OAh/wA5Ni3iJf8AFWLJ9lnFMS9zEYjE3FaxbtS7vHgOpGXTmA0+gq5UKULZI6lKpOXzMgO13bvF4u4wt3Daw8wigQxHVz1O8Db50yOHg9Zq7+gLqS/46FRKycxJY9SST8TWhLSyF94sVCCgtWQdt1aZLBKCiuUEYTCm4xE5VUS7xIVZjYasxMBVGrEgCoQ2PsXwIWbecjKxUAKSD3ab5TGhck5mPMmNlWAYSLVZs9NqpIjZIWrelFYFsXYtmN/cGn5PVJFthA05R8R9JFEAKU+Xwg/SoQIyijAEuBz+k/SqZaEKo1g/Mn67VEW2IYVChuoWcYVRALF4UHlUaLTKnxzgKOQyzbuKDluIACAd1OmVlPNGBB10odtg99zOuO9nwCc4Sy3JwD92b1Gpwx+Kf01ejDjNxKdxXhl2y2W4hUxImIYfmVhow8wSKHYfGSlsQ16rQEw/gvHruHMDxJzQ7ecdKVWw8Kur3NWC+I1cLw7x6froWa12vw7Dxqy+USPiKxSwdTkegp/G8LJcTa8U/wAXO3O2eHQeBCx2GkfWKuGDnz0Bq/GsJHZt9yX7Kvxnj13EaHwp+Uc/U8/SttGhGnruzhY34nVxSy/LHoufi/aI/C2wTBps3ocyKJf75dFj7tm/hZ8+WNZ9fU0nKs2bmMu0rcgI4cdKNNg2LTwvthiLNvuLqpibMexeEkeQYzp6g1nnQjJ3Wj7hiqNKz1C17TcOAzf+kWi/QsCk+hEf8aDsq3/f7/svPD/qQvajtFicaVVwqWl9i1bHhHIT+Y8unQCnUqUKWu76gTm5Fx7A8AvfcsXZxVvuMPeVT312EKxGYhG12EgmBI50NSazJlqOjQzje2lnCWhg+GAqiyO/uSzEncoraCTJkgDous1SpubzTJmSVkUHiGJe45uXGa453ZyWb4nYeQ0p8UkrIB73BO9NEUIdidzVkHbOJZVZQSA0BgCQCAZAYDRhOuvOqauQ9mJ51CDqioQWtVcsUBVFi1WomQk8Fgi/PKoIUtBPiOoRVGty4Rsg156CSGIEu/CuzZXKrrctx4kXILgkiC90g+K6QY00QGF3JZc562GQhpmuTuFS+mttlcDkrZG0/wDjuQKXn6MY4vmg3h7KG8ataeTrLWTr/wAG3NEmgWyzYJLqCRfZxHs3VDCP60A+ZorNbP1BbjLePp+mSNnED8sehJHrAkVaYLj3htq4Ds3791GmLaa3HCvUA1YI9RAnoqEPRUIIYVRY061CDRqFnSKhAXEYYGqLuQHE+FBgdARQhJlD4twI2wVt5ch8RtOM1k9SFkG23+ZCpqXCtzKRxHgNp3CIDZutottjnRzvFu4BPudR/Uau19g1Ua+YruN4a9tijCCDBEjQ+7Shu0OjlnsBPaq0wJUhvJRXEuA4qUNywzBWtZpc3oRIOKUCYVjzWqK5VhAt1LkGms61dygnBXWtXEuIYdGV1MAwykEGDvqKrcgTx/tBicU037zPBkLoEXzVBpPnv51UYKOqLbZCzrRgjpGlQgOwq0QbNEUeAqiDqLVXLHkWquSw4EqixxVqJXITGE4VD924zXIB7sHLAbY3LnIHokk8yu9MSsDe+xofZjgqrFx4Z1GUaQlsE6rbUexPM6k8yTVN3LtYutkwP2aogTZwqH8C6mZganzkVLIvMxa8Hcfy7kLJORh4deQ6D3GgdN/8WGq0f+S8/f7G3w/dnx28n+a02X4qND71oW3Dde/fcGoxn8r9ff5CbV4OYRwx6MpVv96/pUjWjN2T9+JUqMoK7X5+gQ2M7r+chUbZpDL5RHi+K0zNl+Ze/fcKyZ/kd/p79Q61dBEgmKYu4U+8/9k="
+                            alt="Паста">
+                        <span class="card-badge">🔥 Популярное</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <img src="https://thumbs.dreamstime.com/b/%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%B0%D1%8F-%D0%B8-%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F-%D0%B5-%D0%B0-82401394.jpg"
+                            alt="Завтрак">
+                        <span class="card-badge">👨‍🍳 Шеф-рецепт</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Категории рецептов</h2>
+                <p class="section-subtitle">Выберите то, что вам по вкусу</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="breakfast">
+                    <div class="category-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3>Завтраки</h3>
+                    <p>156 рецептов</p>
+                    <div class="category-bg"></div>
+                </div>
+                <div class="category-card" data-category="lunch">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Основные блюда</h3>
+                    <p>423 рецепта</p>
+                    <div class="category-bg"></div>
+                </div>
+                <div class="category-card" data-category="dinner">
+                    <div class="category-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Ужины</h3>
+                    <p>289 рецептов</p>
+                    <div class="category-bg"></div>
+                </div>
+                <div class="category-card" data-category="dessert">
+                    <div class="category-icon">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <h3>Десерты</h3>
+                    <p>198 рецептов</p>
+                    <div class="category-bg"></div>
+                </div>
+                <div class="category-card" data-category="baking">
+                    <div class="category-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>Выпечка</h3>
+                    <p>167 рецептов</p>
+                    <div class="category-bg"></div>
+                </div>
+                <div class="category-card" data-category="healthy">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Здоровое питание</h3>
+                    <p>234 рецепта</p>
+                    <div class="category-bg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipes -->
+    <section class="featured-recipes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Популярные рецепты</h2>
+                <div class="section-controls">
+                    <button class="filter-btn active">Все</button>
+                    <button class="filter-btn">Сегодня</button>
+                    <button class="filter-btn">Неделя</button>
+                    <button class="filter-btn">Месяц</button>
+                </div>
+            </div>
+            <div class="recipes-grid" id="recipesContainer">
+                <!-- Рецепты будут загружены здесь -->
+            </div>
+            <div class="view-more">
+                <button class="btn-outline" id="loadMore">
+                    <i class="fas fa-redo"></i>
+                    Загрузить еще
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-utensils stat-icon"></i>
+                    <div class="stat-content">
+                        <h3 class="stat-number">5,248</h3>
+                        <p class="stat-text">Рецептов</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-content">
+                        <h3 class="stat-number">12,847</h3>
+                        <p class="stat-text">Кулинаров</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star stat-icon"></i>
+                    <div class="stat-content">
+                        <h3 class="stat-number">28,956</h3>
+                        <p class="stat-text">Оценок</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-comments stat-icon"></i>
+                    <div class="stat-content">
+                        <h3 class="stat-number">4,732</h3>
+                        <p class="stat-text">Комментариев</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-utensils logo-icon"></i>
+                        <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                    </a>
+                    <p class="footer__description">
+                        Сообщество кулинаров, где каждый может поделиться своими рецептами и найти вдохновение.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>Рецепты</h4>
+                        <a href="#">Завтраки</a>
+                        <a href="#">Обеды</a>
+                        <a href="#">Ужины</a>
+                        <a href="#">Десерты</a>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Сообщество</h4>
+                        <a href="profile.html">Профиль</a>
+                        <a href="#">Шеф-повара</a>
+                        <a href="#">Блоги</a>
+                        <a href="#">Форумы</a>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Помощь</h4>
+                        <a href="#">FAQ</a>
+                        <a href="#">Контакты</a>
+                        <a href="#">Правила</a>
+                        <a href="#">Поддержка</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 FlavorFusion. Все права защищены.</p>
+                <div class="footer__legal">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+
+        <div class="mobile-menu__header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+            </a>
+            <button class="mobile-menu__close" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu__content">
+            <a href="index.html" class="mobile-menu__link active">
+                <i class="fas fa-home"></i>
+                Главная
+            </a>
+            <a href="favorites.html" class="nav__link">
+                <i class="fas fa-heart"></i>
+                <span>Избранное</span>
+            </a>
+            <a href="#categories" class="mobile-menu__link">
+                <i class="fas fa-tags"></i>
+                Категории
+            </a>
+            <a href="add-recipe.html" class="mobile-menu__link">
+                <i class="fas fa-plus-circle"></i>
+                Добавить рецепт
+            </a>
+            <a href="profile.html" class="mobile-menu__link">
+                <i class="fas fa-user"></i>
+                Профиль
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

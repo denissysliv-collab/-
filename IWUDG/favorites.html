@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное • FlavorFusion</title>
+    <!-- Встроенные стили (только используемые на странице, из style.css) -->
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #FF6B6B;
+            --primary-dark: #FF5252;
+            --primary-light: #FF9A9A;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --gray-color: #636E72;
+            --light-gray: #DFE6E9;
+            --success-color: #00B894;
+            --warning-color: #FDCB6E;
+            --danger-color: #D63031;
+            --gradient-primary: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4, #44A08D);
+            --gradient-dark: linear-gradient(135deg, #2D3436, #1A1E1F);
+            --gradient-light: linear-gradient(135deg, #F9F9F9, #FFFFFF);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-circle: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-secondary);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray-color);
+            background: rgba(255, 255, 255, 0.1); /* из конца style.css */
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            color: white !important;
+            padding: 8px 16px !important;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+        }
+
+        .header__content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+        }
+
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav__menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav__link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .nav__link:hover {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .nav__link.active {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-notification {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-circle);
+            overflow: hidden;
+            border: 2px solid var(--light-gray);
+            transition: transform var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 4px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* ===== RECIPES GRID (используется в избранном) ===== */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .recipe-image {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .recipe-card:hover .recipe-image img {
+            transform: scale(1.1);
+        }
+
+        .recipe-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            color: var(--dark-color);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .recipe-title {
+            font-size: 1.15rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .recipe-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .recipe-rating i {
+            color: var(--accent-color);
+        }
+
+        .recipe-description {
+            color: var(--gray-color);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--gray-color);
+            font-size: 0.85rem;
+        }
+
+        .meta-item i {
+            color: var(--primary-color);
+        }
+
+        .recipe-actions {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .recipe-card:hover .recipe-actions {
+            opacity: 1;
+        }
+
+        .btn-action {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-circle);
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            color: var(--dark-color);
+        }
+
+        .btn-action:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .btn-action.btn-favorite.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer__brand .logo {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer__description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer__links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .footer__column h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer__column a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .footer__column a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer__bottom {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer__bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .footer__legal {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer__legal a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+            font-size: 0.9rem;
+        }
+
+        .footer__legal a:hover {
+            color: white;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            bottom: 0;
+            width: 300px;
+            background: white;
+            z-index: 1001;
+            box-shadow: var(--shadow-lg);
+            transition: right var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu__header {
+            padding: 18px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-menu__close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-circle);
+            transition: all var(--transition-normal);
+        }
+
+        .mobile-menu__close:hover {
+            background: var(--light-gray);
+        }
+
+        .mobile-menu__content {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .mobile-menu__link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .mobile-menu__link:hover,
+        .mobile-menu__link.active {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-circle);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== FAVORITES PAGE STYLES ===== */
+        .favorites-hero {
+            padding: 130px 0 40px;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 100%);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .favorites-hero__content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .favorites-hero__title {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .favorites-hero__subtitle {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .favorites-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .favorites-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .favorites-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .favorites-stat i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .favorites-stat span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .filters-section {
+            padding: 30px 0;
+            background: white;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .filters {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-weight: 500;
+            color: var(--dark-color);
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            background: white;
+            color: var(--dark-color);
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            min-width: 180px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .favorites-content {
+            padding: 60px 0 80px;
+            background: var(--light-color);
+            min-height: 500px;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+        }
+
+        .loading-state i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .loading-state p {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .empty-state__icon {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 25px;
+        }
+
+        .empty-state__title {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .empty-state__description {
+            color: var(--gray-color);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .empty-state__actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .no-results p {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+        }
+
+        /* Responsive for favorites */
+        @media (max-width: 768px) {
+            .favorites-hero {
+                padding: 110px 0 30px;
+            }
+            .favorites-hero__title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .favorites-hero__subtitle {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            .favorites-stats {
+                gap: 15px;
+                padding: 0 15px;
+            }
+            .favorites-stat {
+                padding: 12px 20px;
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+            }
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                padding: 0 15px;
+            }
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+            }
+            .filter-label {
+                font-size: 0.9rem;
+            }
+            .filter-select {
+                width: 100%;
+                min-width: auto;
+            }
+            .favorites-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+                padding: 0 15px;
+            }
+            .empty-state__actions {
+                flex-direction: column;
+            }
+            .empty-state__actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .favorites-hero__title {
+                font-size: 1.7rem;
+            }
+            .favorites-stat {
+                min-width: 120px;
+                padding: 10px 15px;
+            }
+            .favorites-stat i {
+                font-size: 1.2rem;
+            }
+            .favorites-stat span {
+                font-size: 1.2rem;
+            }
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ОБЩИЕ МЕДИАЗАПРОСЫ (адаптация header, footer, container) ===== */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+            .footer__content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            .header__content {
+                padding: 8px 0;
+            }
+            .nav__menu {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex !important;
+            }
+            .footer__links {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .footer__bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            .mobile-menu {
+                width: 100%;
+            }
+            .recipe-actions {
+                opacity: 1 !important;
+                background: rgba(255, 255, 255, 0.9);
+                padding: 5px;
+                border-radius: var(--radius-md);
+            }
+            .btn-action {
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+            .footer__links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 12px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+        }
+    </style>
+    <!-- Шрифты и иконки остаются внешними -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/logo.svg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils logo-icon"></i>
+                    <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                </a>
+
+                <nav class="nav">
+                    <div class="nav__menu">
+                        <a href="index.html" class="nav__link">
+                            <i class="fas fa-home"></i>
+                            <span>Главная</span>
+                        </a>
+                         <a href="favorites.html" class="nav__link active">
+                            <i class="fas fa-heart"></i>
+                            <span>Избранное</span>
+                        </a>
+                        <a href="#categories" class="nav__link">
+                            <i class="fas fa-tags"></i>
+                            <span>Категории</span>
+                        </a>
+                       
+                        <a href="add-recipe.html" class="nav__link cta-button">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Добавить рецепт</span>
+                        </a>
+                    </div>
+
+                    <div class="user-menu">
+                        <button class="btn-notification" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <a href="profile.html" class="user-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+                                alt="User">
+                        </a>
+                    </div>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Favorites Hero -->
+    <section class="favorites-hero">
+        <div class="container">
+            <div class="favorites-hero__content">
+                <h1 class="favorites-hero__title">
+                    <i class="fas fa-heart" style="color: var(--primary-color); margin-right: 15px;"></i>
+                    Мои любимые рецепты
+                </h1>
+                <p class="favorites-hero__subtitle">
+                    Здесь собраны все рецепты, которые вам понравились. Сохраняйте вдохновляющие идеи для будущих
+                    кулинарных экспериментов.
+                </p>
+                <div class="favorites-stats">
+                    <div class="favorites-stat">
+                        <i class="fas fa-heart"></i>
+                        <span id="favoritesCount">0</span> рецептов
+                    </div>
+                    <div class="favorites-stat">
+                        <i class="fas fa-clock"></i>
+                        <span id="totalTime">0</span> минут готовки
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="sortBy" class="filter-label">Сортировать:</label>
+                    <select id="sortBy" class="filter-select">
+                        <option value="date">По дате добавления</option>
+                        <option value="name">По названию (А-Я)</option>
+                        <option value="difficulty">По сложности</option>
+                        <option value="time">По времени приготовления</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="categoryFilter" class="filter-label">Категория:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">Все категории</option>
+                        <option value="Завтрак">Завтрак</option>
+                        <option value="Обед">Обед</option>
+                        <option value="Ужин">Ужин</option>
+                        <option value="Десерт">Десерт</option>
+                        <option value="Выпечка">Выпечка</option>
+                        <option value="Здоровое питание">Здоровое питание</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="difficultyFilter" class="filter-label">Сложность:</label>
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="all">Любая</option>
+                        <option value="Легкая">Легкая</option>
+                        <option value="Средняя">Средняя</option>
+                        <option value="Сложная">Сложная</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-outline" id="clearFilters">
+                    <i class="fas fa-times"></i> Сбросить фильтры
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Content -->
+    <section class="favorites-content">
+        <div class="container">
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Избранные рецепты будут загружены здесь -->
+                <div class="loading-state" id="loadingState">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка избранных рецептов...</p>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state__icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="empty-state__title">Избранное пусто</h3>
+                <p class="empty-state__description">
+                    Здесь появятся рецепты, которые вы добавите в избранное.<br>
+                    Нажмите на сердечко в любом рецепте, чтобы сохранить его здесь.
+                </p>
+                <div class="empty-state__actions">
+                    <a href="index.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Найти рецепты
+                    </a>
+                    <a href="add-recipe.html" class="btn btn-outline">
+                        <i class="fas fa-plus"></i> Создать свой рецепт
+                    </a>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>Ничего не найдено</h3>
+                <p>Попробуйте изменить параметры фильтрации</p>
+                <button class="btn btn-outline" id="resetFiltersBtn">
+                    <i class="fas fa-redo"></i> Сбросить фильтры
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-utensils logo-icon"></i>
+                        <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+                    </a>
+                    <p class="footer__description">
+                        Сообщество кулинаров, где каждый может поделиться своими рецептами и найти вдохновение.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>Рецепты</h4>
+                        <a href="#">Завтраки</a>
+                        <a href="#">Обеды</a>
+                        <a href="#">Ужины</a>
+                        <a href="#">Десерты</a>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Сообщество</h4>
+                        <a href="profile.html">Профиль</a>
+                        <a href="favorites.html">Избранное</a>
+                        <a href="#">Блоги</a>
+                        <a href="#">Форумы</a>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Помощь</h4>
+                        <a href="#">FAQ</a>
+                        <a href="#">Контакты</a>
+                        <a href="#">Правила</a>
+                        <a href="#">Поддержка</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 FlavorFusion. Все права защищены.</p>
+                <div class="footer__legal">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <span class="logo-text">Flavor<span class="logo-highlight">Fusion</span></span>
+            </a>
+            <button class="mobile-menu__close" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu__content">
+            <a href="index.html" class="mobile-menu__link">
+                <i class="fas fa-home"></i>
+                Главная
+            </a>
+            <a href="favorites.html" class="nav__link">
+                <i class="fas fa-heart"></i>
+                <span>Избранное</span>
+            </a>
+            <a href="#categories" class="mobile-menu__link">
+                <i class="fas fa-tags"></i>
+                Категории
+            </a>
+            <a href="favorites.html" class="mobile-menu__link active">
+                <i class="fas fa-heart"></i>
+                Избранное
+            </a>
+            <a href="add-recipe.html" class="mobile-menu__link">
+                <i class="fas fa-plus-circle"></i>
+                Добавить рецепт
+            </a>
+            <a href="profile.html" class="mobile-menu__link">
+                <i class="fas fa-user"></i>
+                Профиль
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // Favorites page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function () {
+            initFavoritesPage();
+        });
+
+        function initFavoritesPage() {
+            // Initialize mobile menu
+            initMobileMenu();
+
+            // Initialize back to top button
+            initBackToTop();
+
+            // Load favorites
+            loadFavorites();
+
+            // Setup filters
+            setupFilters();
+
+            // Setup event listeners
+            setupEventListeners();
+        }
+
+        function loadFavorites() {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { favorites: [] };
+
+            const favoriteRecipes = recipes.filter(recipe =>
+                currentUser.favorites && currentUser.favorites.includes(recipe.id)
+            );
+
+            // Update stats
+            updateFavoritesStats(favoriteRecipes);
+
+            if (favoriteRecipes.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            displayFavorites(favoriteRecipes);
+        }
+
+        function updateFavoritesStats(recipes) {
+            const countElement = document.getElementById('favoritesCount');
+            const timeElement = document.getElementById('totalTime');
+
+            if (countElement) {
+                countElement.textContent = recipes.length;
+            }
+
+            if (timeElement) {
+                // Calculate total cooking time
+                let totalMinutes = 0;
+                recipes.forEach(recipe => {
+                    const timeStr = recipe.time || '';
+                    const minutesMatch = timeStr.match(/(\d+)\s*мин/);
+                    if (minutesMatch) {
+                        totalMinutes += parseInt(minutesMatch[1]);
+                    }
+                });
+                timeElement.textContent = totalMinutes;
+            }
+        }
+
+        function displayFavorites(recipes) {
+            const container = document.getElementById('favoritesGrid');
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const noResults = document.getElementById('noResults');
+
+            // Hide loading and empty states
+            loadingState.style.display = 'none';
+            emptyState.style.display = 'none';
+            noResults.style.display = 'none';
+
+            // Clear container
+            container.innerHTML = '';
+
+            // Apply filters
+            const filteredRecipes = applyFilters(recipes);
+
+            if (filteredRecipes.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+
+            // Sort recipes
+            const sortedRecipes = sortRecipes(filteredRecipes);
+
+            // Display recipes
+            sortedRecipes.forEach(recipe => {
+                const recipeCard = createFavoritesRecipeCard(recipe);
+                container.appendChild(recipeCard);
+            });
+        }
+
+        function createFavoritesRecipeCard(recipe) {
+            const div = document.createElement('div');
+            div.className = 'recipe-card';
+            div.dataset.id = recipe.id;
+            div.dataset.category = recipe.category;
+            div.dataset.difficulty = recipe.difficulty;
+            div.dataset.time = recipe.time;
+
+            div.innerHTML = `
+                <div class="recipe-image">
+                    <img src="${recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop'}" alt="${recipe.title}">
+                    <span class="recipe-badge">${recipe.category}</span>
+                    <div class="recipe-actions">
+                        <button class="btn-action btn-favorite active" data-id="${recipe.id}" onclick="toggleFavorite(${recipe.id}); updateFavoritesDisplay();">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="btn-action btn-edit" onclick="viewRecipe(${recipe.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="recipe-content">
+                    <div class="recipe-header">
+                        <h3 class="recipe-title">${recipe.title}</h3>
+                        <div class="recipe-rating">
+                            <i class="fas fa-star" style="color: var(--accent-color);"></i>
+                            <span>${recipe.rating || '4.5'}</span>
+                        </div>
+                    </div>
+                    <p class="recipe-description">${recipe.description}</p>
+                    <div class="recipe-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>${recipe.time}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-fire"></i>
+                            <span>${recipe.difficulty}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            div.addEventListener('click', (e) => {
+                if (!e.target.closest('.recipe-actions')) {
+                    viewRecipe(recipe.id);
+                }
+            });
+
+            return div;
+        }
+
+        function setupFilters() {
+            const sortBy = document.getElementById('sortBy');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const difficultyFilter = document.getElementById('difficultyFilter');
+            const clearFiltersBtn = document.getElementById('clearFilters');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+            if (sortBy) {
+                sortBy.addEventListener('change', updateFavoritesDisplay);
+            }
+
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', updateFavoritesDisplay);
+            }
+
+            if (difficultyFilter) {
+                difficultyFilter.addEventListener('change', updateFavoritesDisplay);
+            }
+
+            if (clearFiltersBtn) {
+                clearFiltersBtn.addEventListener('click', resetFilters);
+            }
+
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', resetFilters);
+            }
+        }
+
+        function applyFilters(recipes) {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const difficultyFilter = document.getElementById('difficultyFilter');
+
+            let filtered = recipes;
+
+            // Apply category filter
+            if (categoryFilter && categoryFilter.value !== 'all') {
+                filtered = filtered.filter(recipe => recipe.category === categoryFilter.value);
+            }
+
+            // Apply difficulty filter
+            if (difficultyFilter && difficultyFilter.value !== 'all') {
+                filtered = filtered.filter(recipe => recipe.difficulty === difficultyFilter.value);
+            }
+
+            return filtered;
+        }
+
+        function sortRecipes(recipes) {
+            const sortBy = document.getElementById('sortBy');
+            if (!sortBy) return recipes;
+
+            const sortValue = sortBy.value;
+
+            switch (sortValue) {
+                case 'name':
+                    return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
+
+                case 'difficulty':
+                    const difficultyOrder = { 'Легкая': 1, 'Средняя': 2, 'Сложная': 3 };
+                    return [...recipes].sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
+
+                case 'time':
+                    return [...recipes].sort((a, b) => {
+                        const getMinutes = (timeStr) => {
+                            const match = timeStr.match(/(\d+)\s*мин/);
+                            return match ? parseInt(match[1]) : 0;
+                        };
+                        return getMinutes(a.time) - getMinutes(b.time);
+                    });
+
+                case 'date':
+                default:
+                    return [...recipes].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            }
+        }
+
+        function resetFilters() {
+            const sortBy = document.getElementById('sortBy');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const difficultyFilter = document.getElementById('difficultyFilter');
+
+            if (sortBy) sortBy.value = 'date';
+            if (categoryFilter) categoryFilter.value = 'all';
+            if (difficultyFilter) difficultyFilter.value = 'all';
+
+            updateFavoritesDisplay();
+        }
+
+        function updateFavoritesDisplay() {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { favorites: [] };
+
+            const favoriteRecipes = recipes.filter(recipe =>
+                currentUser.favorites && currentUser.favorites.includes(recipe.id)
+            );
+
+            updateFavoritesStats(favoriteRecipes);
+
+            if (favoriteRecipes.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            displayFavorites(favoriteRecipes);
+        }
+
+        function showEmptyState() {
+            const container = document.getElementById('favoritesGrid');
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const noResults = document.getElementById('noResults');
+
+            loadingState.style.display = 'none';
+            container.innerHTML = '';
+            noResults.style.display = 'none';
+            emptyState.style.display = 'block';
+
+            // Update stats to 0
+            updateFavoritesStats([]);
+        }
+
+        function setupEventListeners() {
+            // Setup favorite toggle
+            document.addEventListener('click', function (e) {
+                if (e.target.closest('.btn-favorite')) {
+                    const button = e.target.closest('.btn-favorite');
+                    const recipeId = parseInt(button.dataset.id);
+                    toggleFavorite(recipeId);
+                    updateFavoritesDisplay();
+                }
+            });
+        }
+
+        // Global functions (should be in main script.js)
+        function toggleFavorite(recipeId) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { favorites: [] };
+            const index = currentUser.favorites.indexOf(recipeId);
+
+            if (index === -1) {
+                currentUser.favorites.push(recipeId);
+                showNotification('Добавлено в избранное', 'success');
+            } else {
+                currentUser.favorites.splice(index, 1);
+                showNotification('Удалено из избранного', 'info');
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        }
+
+        function viewRecipe(id) {
+            window.location.href = `recipe-detail.html?id=${id}`;
+        }
+
+        function showNotification(message, type = 'info') {
+            // Simple notification implementation
+            alert(message);
+        }
+
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const closeMenu = document.getElementById('closeMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenu.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+
+            if (closeMenu) {
+                closeMenu.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (mobileMenu.classList.contains('active') &&
+                    !mobileMenu.contains(e.target) &&
+                    !menuToggle.contains(e.target)) {
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('.mobile-menu__link');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+
+        function initBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+            if (!backToTop) return;
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
